@@ -1,98 +1,188 @@
-# Projeto Herança ☕📚
+# 📚 Projeto Herança
 
-Sistema desenvolvido em Java com foco na prática dos conceitos de **Programação Orientada a Objetos (POO)**, principalmente **Herança**, utilizando classes e subclasses para representar diferentes tipos de objetos e comportamentos.
-
----
-
-## 🚀 Objetivo do Projeto
-
-O projeto foi criado com o objetivo de reforçar os conceitos de:
-
-- Herança
-- Encapsulamento
-- Construtores
-- Sobrescrita de métodos
-- Polimorfismo
-- Organização de classes em Java
+Projeto desenvolvido em Java com o objetivo de praticar os principais conceitos de Programação Orientada a Objetos (POO), especialmente Herança, Polimorfismo, Encapsulamento e uso de classes e objetos.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## 🚀 Tecnologias Utilizadas
 
 - Java
-- IntelliJ IDEA / VS Code
-- Git
-- GitHub
+- Programação Orientada a Objetos (POO)
+- IntelliJ IDEA
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📖 Sobre o Projeto
 
-O sistema é composto por classes principais e subclasses que herdam atributos e métodos da classe base, permitindo reutilização de código e melhor organização.
+O sistema realiza o cadastro de pessoas utilizando vetores de objetos.  
+A partir da classe base `Pessoa`, foi criada a subclasse `Estudante`, que herda atributos e comportamentos da superclasse.
 
-### Exemplo de estrutura:
+O projeto demonstra conceitos importantes de orientação a objetos, como:
+
+- Herança
+- Polimorfismo
+- Encapsulamento
+- Sobrescrita de métodos
+- Uso de construtores
+- Vetores de objetos
+
+---
+
+## 🏗️ Estrutura do Projeto
 
 ```bash
-Projeto_Heranca/
-│
-├── src/
-│   ├── Pessoa.java
-│   ├── Aluno.java
-│   ├── Professor.java
-│   └── Main.java
-│
-└── README.md
+src
+└── com.github.agpsm.projetoheranca
+    ├── core
+    │   ├── Pessoa.java
+    │   └── Estudante.java
+    │
+    └── ui
+        └── Sistema.java
 ```
 
 ---
 
-## 💡 Conceitos Aplicados
+## 👤 Classe Pessoa
 
-### 🔹 Herança
+A classe `Pessoa` representa uma pessoa comum do sistema.
 
-As subclasses herdam características da classe principal.
+### Atributos:
+- nome
+- email
+- telefone
+
+### Métodos:
+- getters e setters
+- construtor
+- `toString()`
+
+---
+
+## 🎓 Classe Estudante
+
+A classe `Estudante` herda da classe `Pessoa` utilizando:
+
+```java
+extends Pessoa
+```
+
+Além dos atributos herdados, possui:
+
+- matrícula
+- curso
+
+Também sobrescreve o método `toString()`.
+
+---
+
+## 🧬 Herança
+
+A herança acontece quando a classe `Estudante` reutiliza os atributos e métodos da classe `Pessoa`.
+
+```java
+public class Estudante extends Pessoa
+```
+
+Dessa forma, o estudante já possui:
+- nome
+- email
+- telefone
+
+sem precisar recriar esses atributos.
+
+---
+
+## 🔁 Polimorfismo
+
+O polimorfismo ocorre na sobrescrita do método:
+
+```java
+toString()
+```
+
+A classe `Estudante` altera o comportamento original do método da classe `Pessoa`, retornando informações adicionais do estudante.
+
+### Classe Pessoa:
+
+```java
+public String toString() {
+    return this.nome+","+this.email+","+this.telefone;
+}
+```
+
+### Classe Estudante:
+
+```java
+@Override
+public String toString() {
+    return super.nome+","+super.email+","+super.telefone+","+this.matricula+","+this.curso;
+}
+```
+
+Quando um objeto `Estudante` utiliza o método `toString()`, o Java executa a versão sobrescrita da subclasse, caracterizando o polimorfismo.
+
+---
+
+## 🔒 Encapsulamento
+
+O encapsulamento é utilizado através dos atributos `private` e `protected`, juntamente com os métodos getters e setters.
 
 Exemplo:
 
 ```java
-public class Aluno extends Pessoa {
+private int matricula;
 
+public int getMatricula() {
+    return matricula;
 }
 ```
 
-### 🔹 Encapsulamento
+---
 
-Uso de atributos privados com getters e setters.
+## ▶️ Funcionamento
 
-### 🔹 Polimorfismo
+Na classe principal `Sistema`, é criado um vetor de objetos `Pessoa`:
 
-Possibilidade de utilizar métodos com comportamentos diferentes dependendo da classe.
+```java
+Pessoa cadastro[] = new Pessoa[5];
+```
+
+Depois, os objetos são cadastrados e exibidos utilizando um `for-each`.
+
+```java
+for (Pessoa p : cadastro) {
+    System.out.println(p.toString());
+}
+```
 
 ---
 
-## ▶️ Como Executar
-
-  Clone o repositório:
+## 💻 Exemplo de Saída
 
 ```bash
-git clone https://github.com/Agathapsm/Projeto_Heranca.git
+Agatha,agathapaiva@gmail.com,219456543
+Maria,maria@gmail.com,123456598
+Pedro,pedro@gmail.com,23464859
+Jose,jose@gmail.com,2133456456
+João,joao@gmail.com,2342664859
 ```
----
-
-## 📖 Aprendizados
-
-Durante o desenvolvimento deste projeto, foram praticados:
-
-- Estruturação de projetos Java
-- Relacionamento entre classes
-- Reutilização de código
-- Boas práticas de programação orientada a objetos
 
 ---
 
-## 👩‍💻 Autora
+## 📚 Conceitos Praticados
 
-Desenvolvido por **Ágatha Paiva** 💙
+✅ Classes e Objetos  
+✅ Herança  
+✅ Polimorfismo  
+✅ Encapsulamento  
+✅ Sobrescrita de métodos  
+✅ Construtores  
+✅ Vetores de Objetos  
+✅ Organização em Pacotes  
 
-🔗 Repositório do projeto:  
-[Projeto_Heranca no GitHub](https://github.com/Agathapsm/Projeto_Heranca)
+---
+
+## 👩‍💻 Desenvolvedora
+
+Feito por Ágatha Paiva 💜
